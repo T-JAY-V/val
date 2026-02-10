@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Valentine ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: pink;
+      font-family: Arial, sans-serif;
+    }
+
+    .box {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      z-index: 2;
+      width: 320px;
+    }
+
+    img {
+      width: 70%;
+      border-radius: 12px;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      color: #e60073;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    button {
+      padding: 14px 24px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 10px;
+      transition: transform 0.2s;
+    }
+
+    #yes {
+      background: #e60073;
+      color: white;
+    }
+
+    #no {
+      background: #ccc;
+      position: absolute;
+    }
+
+    .heart {
+      position: fixed;
+      top: -10px;
+      font-size: 20px;
+      animation: fall linear forwards;
+      color: red;
+      z-index: 1;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background music (plays after YES) -->
+  <audio id="loveSong" loop>
+    <source src="https://s-westlife-i-lay-my-life-on-you.mp3.pm/" type="audio/mpeg">
+  </audio>
+
+  <div class="box">
+    <img src="Images/WhatsApp Image 2026-02-09 at 02.33.03.jpeg" alt="My Valentine" onerror="this.style.display='none'">
+    <h1>PRISCILLA 💖</h1>
+
+    <p>
+      From the first day you came into my life,<br>
+      you made everything feel warmer and brighter.<br><br>
+
+      My heart chose you without hesitation.<br><br>
+
+      So today and every day after…<br>
+      will you be my Valentine? 😘
+    </p>
+
+    <button id="yes" onclick="sayYes()">Yes 💕</button>
+    <button id="no">No 💔</button>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const song = document.getElementById("loveSong");
+
+    // No button runs away 😹
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+
+      // Yes button grows 😌
+      let scale = yesBtn.style.transform.replace(/[^\d.]/g, "") || 1;
+      scale = Number(scale) + 0.1;
+      yesBtn.style.transform = `scale(${scale})`;
+    });
+
+    // Falling hearts ❤️
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = Math.random() * 3 + 2 + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 5000);
+    }
+
+    setInterval(createHeart, 300);
+
+    // Yes clicked 🥰
+    function sayYes() {
+      song.play().catch(() => {}); // music starts here
+
+      document.body.innerHTML = `
+        <audio id="loveSong" autoplay loop>
+          <source src="https://s-westlife-i-lay-my-life-on-you.mp3.pm/" type="audio/mpeg">
+        </audio>
+        <div style="
+          height:100vh;
+          display:flex;
+          justify-content:center;
+          align-items:center;
+          background:pink;
+          font-family:Arial;
+          text-align:center;
+          padding:20px;
+        ">
+          <h1>
+            You just made me the happiest person alive 🥰❤️<br><br>
+            Thank you for choosing me, PRISCILLA.<br>
+            I promise to always choose you too 💍
+          </h1>
+        </div>
+      `;
+      
+      setTimeout(() => {
+        document.getElementById('loveSong').play();
+      }, 100);
+    }
+  </script>
+
+</body>
+</html>
